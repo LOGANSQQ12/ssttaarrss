@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FosStars ⭐ Galaxy Edition</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;700;900&display=swap');
+
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #FFA500;
+            --space-blue: #0a0a1a;
+            --nebula-purple: #8a2be2;
+            --star-yellow: #ffff00;
+            --cosmic-pink: #ff00ff;
+            --black-hole: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 50%,
+                #000000 0%,
+                #0a0a1a 25%,
+                #1a1a2e 50%,
+                #16213e 75%,
+                #000000 100%);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Анимированные звезды на фоне */
+        #stars, #stars2, #stars3 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        #stars {
+            background: transparent;
+            animation: twinkle 8s infinite alternate;
+        }
+
+        #stars2 {
+            background: transparent;
+            animation: twinkle 12s infinite alternate;
+        }
+
+        #stars3 {
+            background: transparent;
+            animation: twinkle 16s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Космическая туманность */
+        .nebula {
+            position: fixed;
+            width: 150%;
+            height: 150%;
+            top: -25%;
+            left: -25%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 150, 255, 0.1) 0%, transparent 50%);
+            z-index: 2;
+            animation: rotateNebula 60s linear infinite;
+            filter: blur(40px);
+        }
+
+        @keyframes rotateNebula {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Плавающие частицы */
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(45deg, var(--primary-gold), var(--cosmic-pink));
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+            filter: blur(1px);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-100vh) translateX(100vw) rotate(360deg); opacity: 0; }
+        }
+
+        /* Галактический контейнер */
+        .galaxy-container {
+            position: relative;
+            z-index: 10;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background: rgba(10, 10, 26, 0.3);
+            backdrop-filter: blur(15px);
+            border-left: 1px solid rgba(255, 215, 0, 0.1);
+            border-right: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow:
+                0 0 100px rgba(138, 43, 226, 0.3),
+                inset 0 0 50px rgba(255, 215, 0, 0.05);
+        }
+
+        /* Планета-логотип */
+        .planet-logo {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 40px 0 20px;
+            background: linear-gradient(135deg, #FFD700, #FF8C00, #FF4500);
+            border-radius: 50%;
+            box-shadow:
+                0 0 60px rgba(255, 215, 0, 0.8),
+                0 0 100px rgba(255, 69, 0, 0.4);
+            animation: planetRotate 20s linear infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+        }
+
+        .planet-logo::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        @keyframes planetRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Заголовок */
+        .title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            text-align: center;
+            margin: 20px 0;
+            background: linear-gradient(45deg, #FFD700, #FFA500, #FF8C00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            letter-spacing: 2px;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+            100% { text-shadow: 0 0 40px rgba(255, 215, 0, 0.8), 0 0 60px rgba(255, 69, 0, 0.4); }
+        }
+
+        /* Карточка баланса */
+        .balance-card {
+            position: relative;
+            width: 90%;
+            padding: 40px 30px;
+            margin: 30px 0;
+            background: linear-gradient(135deg,
+                rgba(255, 215, 0, 0.15) 0%,
+                rgba(255, 165, 0, 0.1) 100%);
+            border-radius: 30px;
+            border: 2px solid transparent;
+            border-image: linear-gradient(45deg, #FFD700, #FFA500, #FF4500) 1;
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 80px rgba(255, 215, 0, 0.2),
+                inset 0 0 30px rgba(255, 255, 255, 0.1);
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0) rotateX(0deg); }
+            50% { transform: translateY(-20px) rotateX(5deg); }
+        }
+
+        .balance-card:hover {
+            transform: scale(1.05) rotateY(10deg);
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.6),
+                0 0 120px rgba(255, 215, 0, 0.3),
+                inset 0 0 50px rgba(255, 255, 255, 0.2);
+        }
+
+        .balance-label {
+            font-size: 18px;
+            color: #aaa;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .balance-amount {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 82px;
+            font-weight: 900;
+            background: linear-gradient(45deg,
+                #FFD700 0%,
+                #FFA500 25%,
+                #FF8C00 50%,
+                #FF4500 75%,
+                #FF0000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow:
+                0 0 40px rgba(255, 215, 0, 0.6),
+                0 0 80px rgba(255, 69, 0, 0.4);
+            animation: amountPulse 2s ease-in-out infinite alternate;
+            position: relative;
+            display: inline-block;
+        }
+
+        .balance-amount::after {
+            content: '⭐';
+            position: absolute;
+            right: -50px;
+            top: 0;
+            font-size: 60px;
+            animation: starSpin 5s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+        }
+
+        @keyframes amountPulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+
+        @keyframes starSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Контейнер кнопок */
+        .buttons-container {
+            width: 90%;
+            margin-top: 40px;
+            perspective: 1000px;
+        }
+
+        /* Кнопки */
+        .cosmic-btn {
+            position: relative;
+            width: 100%;
+            padding: 25px;
+            margin: 25px 0;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cosmic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent);
+            transition: left 0.7s ease;
+            z-index: -1;
+        }
+
+        .cosmic-btn:hover::before {
+            left: 100%;
+        }
+
+        .cosmic-btn:active {
+            transform: translateY(15px) scale(0.98);
+        }
+
+        .btn-deposit {
+            background: linear-gradient(45deg,
+                #00b09b 0%,
+                #96c93d 50%,
+                #00b09b 100%);
+            color: white;
+            box-shadow:
+                0 15px 35px rgba(0, 176, 155, 0.4),
+                0 0 60px rgba(0, 176, 155, 0.2);
+        }
+
+        .btn-deposit:hover {
+            box-shadow:
+                0 20px 50px rgba(0, 176, 155, 0.6),
+                0 0 80px rgba(0, 176, 155, 0.3);
+            transform: translateY(-10px) rotateX(10deg);
+        }
+
+        .btn-withdraw {
+            background: linear-gradient(45deg,
+                #FF416C 0%,
+                #FF4B2B 50%,
+                #FF416C 100%);
+            color: white;
+            box-shadow:
+                0 15px 35px rgba(255, 65, 108, 0.4),
+                0 0 60px rgba(255, 75, 43, 0.2);
+        }
+
+        .btn-withdraw:hover {
+            box-shadow:
+                0 20px 50px rgba(255, 65, 108, 0.6),
+                0 0 80px rgba(255, 75, 43, 0.3);
+            transform: translateY(-10px) rotateX(-10deg);
+        }
+
+        .btn-icon {
+            font-size: 28px;
+            filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.7));
+        }
+
+        .btn-text {
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Нижняя панель */
+        .info-panel {
+            margin-top: 40px;
+            width: 90%;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: panelGlow 5s infinite alternate;
+        }
+
+        @keyframes panelGlow {
+            0% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.1); }
+            100% { box-shadow: 0 0 50px rgba(255, 215, 0, 0.3); }
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            color: #ddd;
+        }
+
+        .info-icon {
+            color: var(--primary-gold);
+            font-size: 18px;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Анимированный бордер */
+        .border-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .border-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+            animation: borderFlow 8s linear infinite;
+        }
+
+        .border-line.top {
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+        }
+
+        .border-line.right {
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--primary-gold), transparent);
+            animation-delay: 2s;
+        }
+
+        .border-line.bottom {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            animation-delay: 4s;
+        }
+
+        .border-line.left {
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, transparent, var(--primary-gold), transparent);
+            animation-delay: 6s;
+        }
+
+        @keyframes borderFlow {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Эффект пульсации */
+        .pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 70%);
+            animation: pulseEffect 4s ease-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes pulseEffect {
+            0% { transform: scale(0.5); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 500px) {
+            .balance-amount {
+                font-size: 62px;
+            }
+
+            .balance-amount::after {
+                right: -40px;
+                font-size: 45px;
+            }
+
+            .title {
+                font-size: 26px;
+            }
+
+            .cosmic-btn {
+                padding: 20px;
+                font-size: 20px;
+            }
+        }
+
+        /* Эффект загрузки */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--space-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        .loading-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            margin-top: 20px;
+            color: var(--primary-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            border-top-color: var(--primary-gold);
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Звездное небо -->
+    <div id="stars"></div>
+    <div id="stars2"></div>
+    <div id="stars3"></div>
+
+    <!-- Космическая туманность -->
+    <div class="nebula"></div>
+
+    <!-- Плавающие частицы -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Анимированный бордер -->
+    <div class="border-animation">
+        <div class="border-line top"></div>
+        <div class="border-line right"></div>
+        <div class="border-line bottom"></div>
+        <div class="border-line left"></div>
+    </div>
+
+    <!-- Экран загрузки -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+        <div class="loading-text">ВХОД В ГАЛАКТИКУ ЗВЁЗД...</div>
+    </div>
+
+    <!-- Основной контейнер -->
+    <div class="galaxy-container" style="display: none;" id="mainContainer">
+        <!-- Планета-логотип -->
+        <div class="planet-logo">
+            <div class="pulse"></div>
+            ⭐
+        </div>
+
+        <!-- Заголовок -->
+        <h1 class="title" id="appTitle">FOSSTARS GALAXY</h1>
+
+        <!-- Карточка баланса -->
+        <div class="balance-card">
+            <div class="balance-label">ВАШ КОСМИЧЕСКИЙ БАЛАНС</div>
+            <div class="balance-amount" id="balanceAmount">0</div>
+        </div>
+
+        <!-- Контейнер кнопок -->
+        <div class="buttons-container">
+            <button class="cosmic-btn btn-deposit" id="depositBtn">
+                <span class="btn-icon">💰</span>
+                <span class="btn-text">ПОПОЛНИТЬ КОШЕЛЁК</span>
+            </button>
+
+            <button class="cosmic-btn btn-withdraw" id="withdrawBtn">
+                <span class="btn-icon">💸</span>
+                <span class="btn-text">ВЫВЕСТИ СРЕДСТВА</span>
+            </button>
+        </div>
+
+        <!-- Информационная панель -->
+        <div class="info-panel">
+            <div class="info-item">
+                <span class="info-icon">⚡</span>
+                <span>Самая низкая комиссия: 1.17 ₽/звезда</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🚀</span>
+                <span>Мгновенный вывод за 5 минут</span>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">🛡️</span>
+                <span>Полная анонимность и безопасность</span>
+            </div>
+            <div class="info-item" style="margin-top: 15px; color: #aaa; font-size: 14px;" id="userInfo">
+                ID: Загрузка...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram Web App
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // Получаем параметры из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('user_id') || 'Гость';
+        const balance = urlParams.get('balance') || '0';
+
+        // DOM элементы
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const mainContainer = document.getElementById('mainContainer');
+        const balanceAmount = document.getElementById('balanceAmount');
+        const userInfo = document.getElementById('userInfo');
+        const depositBtn = document.getElementById('depositBtn');
+        const withdrawBtn = document.getElementById('withdrawBtn');
+
+        // Создание плавающих частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Случайные параметры
+                const size = Math.random() * 10 + 5;
+                const left = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 10 + 15;
+                const colorType = Math.floor(Math.random() * 3);
+
+                // Разные цвета частиц
+                let gradient;
+                switch(colorType) {
+                    case 0:
+                        gradient = 'linear-gradient(45deg, #FFD700, #FFA500)';
+                        break;
+                    case 1:
+                        gradient = 'linear-gradient(45deg, #8a2be2, #ff00ff)';
+                        break;
+                    case 2:
+                        gradient = 'linear-gradient(45deg, #00b09b, #96c93d)';
+                        break;
+                }
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.background = gradient;
+
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Анимация числа баланса
+        function animateBalance(targetValue) {
+            let current = 0;
+            const increment = targetValue / 100;
+            const duration = 2000; // 2 секунды
+            const stepTime = duration / 100;
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= targetValue) {
+                    current = targetValue;
+                    clearInterval(timer);
+                }
+                balanceAmount.textContent = Math.floor(current).toLocaleString();
+            }, stepTime);
+        }
+
+        // Создание звездного неба
+        function createStars() {
+            for (let s = 1; s <= 3; s++) {
+                const starsLayer = document.getElementById(`stars${s > 1 ? s : ''}`);
+                const starCount = s === 1 ? 200 : s === 2 ? 100 : 50;
+
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement('div');
+                    star.style.position = 'absolute';
+                    star.style.width = `${Math.random() * 3 + 1}px`;
+                    star.style.height = star.style.width;
+                    star.style.backgroundColor = 'white';
+                    star.style.borderRadius = '50%';
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.boxShadow = `0 0 ${Math.random() * 10 + 5}px white`;
+                    star.style.opacity = Math.random() * 0.8 + 0.2;
+
+                    // Анимация мерцания
+                    const twinkleDuration = Math.random() * 5 + 3;
+                    star.style.animation = `twinkle ${twinkleDuration}s infinite alternate`;
+
+                    starsLayer.appendChild(star);
+                }
+            }
+        }
+
+        // Эффект нажатия кнопки
+        function buttonClickEffect(button, action) {
+            // Создаем эффект волны
+            const ripple = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = event.clientX - rect.left - size / 2;
+            const y = event.clientY - rect.top - size / 2;
+
+            ripple.style.cssText = `
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.7);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                width: ${size}px;
+                height: ${size}px;
+                top: ${y}px;
+                left: ${x}px;
+                pointer-events: none;
+            `;
+
+            button.appendChild(ripple);
+
+            // Удаляем элемент после анимации
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+
+            // Отправляем действие в Telegram
+            setTimeout(() => {
+                tg.sendData(JSON.stringify({
+                    action: action,
+                    user_id: userId
+                }));
+            }, 300);
+        }
+
+        // Имитация загрузки
+        function simulateLoading() {
+            setTimeout(() => {
+                loadingOverlay.style.opacity = '0';
+                loadingOverlay.style.visibility = 'hidden';
+                mainContainer.style.display = 'flex';
+
+                // Анимируем появление контейнера
+                setTimeout(() => {
+                    mainContainer.style.opacity = '1';
+                    mainContainer.style.transform = 'translateY(0)';
+                }, 100);
+
+                // Запускаем анимацию баланса
+                setTimeout(() => {
+                    animateBalance(parseInt(balance));
+                }, 500);
+            }, 2500); // 2.5 секунды загрузки
+        }
+
+        // Инициализация
+        function init() {
+            // Настройка начального состояния
+            mainContainer.style.opacity = '0';
+            mainContainer.style.transform = 'translateY(20px)';
+            mainContainer.style.transition = 'opacity 1s ease, transform 1s ease';
+
+            // Устанавливаем данные
+            userInfo.textContent = `ID: ${userId}`;
+
+            // Создаем визуальные эффекты
+            createStars();
+            createParticles();
+
+            // Настраиваем кнопки
+            depositBtn.addEventListener('click', (e) => buttonClickEffect(depositBtn, 'deposit'));
+            withdrawBtn.addEventListener('click', (e) => buttonClickEffect(withdrawBtn, 'withdraw'));
+
+            // Запускаем загрузку
+            simulateLoading();
+
+            // Добавляем стили для эффекта ripple
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple-animation {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Запускаем приложение при загрузке страницы
+        document.addEventListener('DOMContentLoaded', init);
+
+        // Обработка изменения ориентации
+        window.addEventListener('resize', () => {
+            document.getElementById('particles').innerHTML = '';
+            createParticles();
+        });
+    </script>
+</body>
+</html>
